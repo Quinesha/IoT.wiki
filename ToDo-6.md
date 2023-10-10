@@ -161,3 +161,7 @@ And many more. I'm too tired to fix it.
 ## Conslusion
 I have no idea what's wrong. and neither does chatGPT. And the deadline for this manual is today. 
 I tried 😢 
+
+## Sources
+- https://randomnerdtutorials.com/telegram-control-esp32-esp8266-nodemcu-outputs/
+- ChatGPT 
