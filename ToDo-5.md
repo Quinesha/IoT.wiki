@@ -28,7 +28,7 @@ Now I'll walk you through what I've tried to do so far.
 After finishing the tutorial on the provided site I attempted to connect the LEDstrip through code we have used before. this however did not go as plannen and never fully worked. I got several errors including but not limited to: 
 
 - The LEDstrip just not ligthing up
-
+- All this
 ```
 C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\sketch_oct10a\sketch_oct10a.ino: In function 'void handleNewMessages(int)':
 C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\sketch_oct10a\sketch_oct10a.ino:91:7: error: 'text' was not declared in this scope
@@ -68,9 +68,9 @@ exit status 1
 Compilation error: 'text' was not declared in this scope
 ```
 
-And
+- And this
 
-'''
+```
 C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\sketch_oct10a\sketch_oct10a.ino:139:6: error: redefinition of 'void handleNewMessages(int)'
   139 | void handleNewMessages(int numNewMessages) {
       |      ^~~~~~~~~~~~~~~~~
@@ -113,11 +113,11 @@ C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\
 exit status 1
 
 Compilation error: redefinition of 'void handleNewMessages(int)'
-'''
+```
 
-Aaaanndd
+- Aaaanndd this
 
-'''
+```
 C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\sketch_oct10a\sketch_oct10a.ino: In function 'void handleNewMessages(int)':
 C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\sketch_oct10a\sketch_oct10a.ino:91:7: error: 'text' was not declared in this scope
    91 |   if (text == "/red") {
@@ -154,7 +154,7 @@ C:\Users\Quine\AppData\Local\Temp\.arduinoIDE-unsaved2023910-16612-furlht.7yywa\
 exit status 1
 
 Compilation error: 'text' was not declared in this scope
-'''
+```
 
 And many more. I'm too tired to fix it. 
 
