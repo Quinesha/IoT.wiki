@@ -3,7 +3,7 @@
 Intellivent is a smart home system catered to creating the perfect sleeping conditions in any given room. In this document I will explain how I got this idea, how this works, the design process and why this is useful. Happy reading :)
 
 
-## The concept
+# The concept
 IntellVent is a line of products consisting of 3 parts that work individually and together. These 3 products are:
 
 - The IntelliVentilator (a ventilator, as the name might suggest)
@@ -34,34 +34,34 @@ But this got me thinking. How could I make this experience even better? What I'm
 ## SmartSnug
 ![smartsnug blanket sketch just blanket](https://github.com/Quinesha/IoT/assets/113134070/01466251-2c0a-41f5-830f-8e94fcf729d1)
 
-## Value proposition
+# Value proposition
 
-## Conceptual model
+# Conceptual model
 
-## Storyboard
+# Storyboard
 ![IntelliVent storyboard](https://github.com/Quinesha/IoT/assets/113134070/4ecb7bf9-f9d5-4f06-b92a-089a33ebbff7)
 
-## Added value of this product
+# Added value of this product
 
-## User interfaces
-### Digital
+# User interfaces
+## Digital
 <img width="593" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/161daa44-a8a3-40ed-9548-bd61663c88aa">
 
-### Physical
+## Physical
 
-#### IntelliVentilator
+### IntelliVentilator
 The user can touch the glowing panel and adjust the speed of the fan. If the fan speed is changed the IntelliVent will communicate this to the other devices so they can adjust accordingly in case the user has any personal settings for this scenario.
 ![smart fan](https://github.com/Quinesha/IoT/assets/113134070/cf24f9bb-f7cb-4840-891b-4fc8436108fb)
 
-#### WindowWise
+### WindowWise
 The user can adjust how frc the window is opened or closed by pushing/pulling the window, the mechanism will automatically adjust and communicate the changes to the other devices. 
 ![window opening device with handle](https://github.com/Quinesha/IoT/assets/113134070/2b56b2c4-b8fa-4f93-83eb-c1b8d31eb66e)
 
-#### SmartSnug
+### SmartSnug
 The user can adjust the temperature of the banket by touching the panel on the blanket. The blanket will communicate the changes to the other devices so they can adjust their behavior accordingly
 ![smartsnug blanket](https://github.com/Quinesha/IoT/assets/113134070/df9a967c-1931-4db3-b618-ed53f351b808)
 
-### Natural
+## Natural
 - IntelliVentilator
     - The user can speak commands to the ventilator to start, stop, slow down or speed up.
     - The user can also set up a personalized sytem of times, temperatures and weather adjustments through the Intellivent app.
@@ -72,7 +72,7 @@ The user can adjust the temperature of the banket by touching the panel on the b
     - The user can adjust the temperature of the blanket by using commands to make it warmer or colder.
     - The user can set up a personalized sytem of times, temperatures and weather adjustments through the Intellivent app.
 
-### Contextual
+## Contextual
 - IntelliVentilator
     - The IntelliVent will adjust it's speed to the weather conditions, sleep/wake schedule of the user and time of year.
 - WindowWise
@@ -80,7 +80,7 @@ The user can adjust the temperature of the banket by touching the panel on the b
 - SmartSnug 
     - The SmartSnug will adjust it's temperature to the weather conditions, sleep/wake schedule of the user and time of year
 
-## Interusability
+# Interusability
 ![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/7a1dcc56-58cb-4217-a0e3-38076a038675)
 
 
