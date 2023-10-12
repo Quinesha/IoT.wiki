@@ -1,0 +1,69 @@
+# IntelliVent design document
+## Introduction
+Intellivent is a smart home system catered to creating the perfect sleeping conditions in any given room. In this document I will explain how I got this idea, how this works, the design process and why this is useful. Happy reading :)
+
+
+## The concept
+IntellVent is a line of products consisting of 3 parts that work individually and together. These 3 products are:
+
+- The IntelliVentilator (a ventilator, as the name might suggest)
+- The WindowWise (a mechanism that controls the opening and closing of windows)
+- The SmartSnug (an electric blanket)
+
+Each of them has their own important role in creating the best possible sleeping experience.
+I created this because I'm the type of person who is always warm. This is why I sleep the best in colder environments. But because I happen to have a room in the attic all the heat rises up to my bedroom. and during the summer my room heats up first as well. Creating a terribly warm environment for me. Which is impossible to sleep in (especially in summer. And combined with me also being a nightowl, the very little amount of sleep before I m forced to attend my early college classes are crucial to my daily performance. Hence why I sleep with ventilation on in my room. (Don't worry, we have solar panels and it's very energy efficient.)
+
+But this got me thinking. How could I make this experience even better? What I'm currently doing does have a few drawbacks:
+
+- During cold nights I might wake up due to me cooling off when I'm asleep.
+- Preferring a thin blanket but this causes it to be too thin to combat the midnight freezing.
+- Think blankets causing me to wake up from overheating.
+- Forgetting to turn on the fan and waking up from overheating.
+- Windy nights causing loudly closing doors and sometimes the window itself.
+- Rainy nights causing water to enter the room.
+
+
+## Intelliventilator
+![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/0fde4154-f822-4359-8d13-6880ac941662)
+
+
+## WindowWise
+![window opening device sketch](https://github.com/Quinesha/IoT/assets/113134070/db1a582a-e2b8-459d-97a5-f86e14958407)
+
+
+## SmartSnug
+![smartsnug blanket sketch just blanket](https://github.com/Quinesha/IoT/assets/113134070/01466251-2c0a-41f5-830f-8e94fcf729d1)
+
+## Value proposition
+
+## Conceptual model
+
+## Storyboard
+![IntelliVent storyboard](https://github.com/Quinesha/IoT/assets/113134070/4ecb7bf9-f9d5-4f06-b92a-089a33ebbff7)
+
+## Added value of this product
+
+## User interfaces
+### Digital
+<img width="593" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/161daa44-a8a3-40ed-9548-bd61663c88aa">
+
+### Physical
+![smart fan](https://github.com/Quinesha/IoT/assets/113134070/cf24f9bb-f7cb-4840-891b-4fc8436108fb)
+![window opening device with handle](https://github.com/Quinesha/IoT/assets/113134070/2b56b2c4-b8fa-4f93-83eb-c1b8d31eb66e)
+![smartsnug blanket](https://github.com/Quinesha/IoT/assets/113134070/df9a967c-1931-4db3-b618-ed53f351b808)
+
+### Natural
+- IntelliVentilator
+- WindowWise
+- SmartSnug 
+
+### Contextual
+- IntelliVentilator
+- WindowWise
+- SmartSnug 
+
+## Interusability
+![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/7a1dcc56-58cb-4217-a0e3-38076a038675)
+
+
+
