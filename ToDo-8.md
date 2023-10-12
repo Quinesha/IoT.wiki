@@ -23,15 +23,15 @@ But this got me thinking. How could I make this experience even better? What I'm
 - Rainy nights causing water to enter the room.
 
 
-## Intelliventilator
+### Intelliventilator
 ![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/0fde4154-f822-4359-8d13-6880ac941662)
 
 
-## WindowWise
+### WindowWise
 ![window opening device sketch](https://github.com/Quinesha/IoT/assets/113134070/db1a582a-e2b8-459d-97a5-f86e14958407)
 
 
-## SmartSnug
+### SmartSnug
 ![smartsnug blanket sketch just blanket](https://github.com/Quinesha/IoT/assets/113134070/01466251-2c0a-41f5-830f-8e94fcf729d1)
 
 # Value proposition
