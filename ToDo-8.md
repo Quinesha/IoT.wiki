@@ -37,6 +37,7 @@ But this got me thinking. How could I make this experience even better? What I'm
 # Value proposition
 
 # Conceptual model
+![conceptueel model](https://github.com/Quinesha/IoT/assets/113134070/87cd8670-5fe0-4078-81ec-1a7859e2f646)
 
 # Storyboard
 ![IntelliVent storyboard](https://github.com/Quinesha/IoT/assets/113134070/4ecb7bf9-f9d5-4f06-b92a-089a33ebbff7)
