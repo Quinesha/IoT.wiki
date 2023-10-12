@@ -48,19 +48,37 @@ But this got me thinking. How could I make this experience even better? What I'm
 <img width="593" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/161daa44-a8a3-40ed-9548-bd61663c88aa">
 
 ### Physical
+
+#### IntelliVentilator
+The user can touch the glowing panel and adjust the speed of the fan. If the fan speed is changed the IntelliVent will communicate this to the other devices so they can adjust accordingly in case the user has any personal settings for this scenario.
 ![smart fan](https://github.com/Quinesha/IoT/assets/113134070/cf24f9bb-f7cb-4840-891b-4fc8436108fb)
+
+#### WindowWise
+The user can adjust how frc the window is opened or closed by pushing/pulling the window, the mechanism will automatically adjust and communicate the changes to the other devices. 
 ![window opening device with handle](https://github.com/Quinesha/IoT/assets/113134070/2b56b2c4-b8fa-4f93-83eb-c1b8d31eb66e)
+
+#### SmartSnug
+The user can adjust the temperature of the banket by touching the panel on the blanket. The blanket will communicate the changes to the other devices so they can adjust their behavior accordingly
 ![smartsnug blanket](https://github.com/Quinesha/IoT/assets/113134070/df9a967c-1931-4db3-b618-ed53f351b808)
 
 ### Natural
 - IntelliVentilator
+    - The user can speak commands to the ventilator to start, stop, slow down or speed up.
+    - The user can also set up a personalized sytem of times, temperatures and weather adjustments through the Intellivent app.
 - WindowWise
+    - The user can speak commands to the window to open or close. th opening width can be adjusted by saying a number 1-4 when commanding the window to open.
+    - The user can set up a personalized sytem of times, temperatures and weather adjustments through the Intellivent app.
 - SmartSnug 
+    - The user can adjust the temperature of the blanket by using commands to make it warmer or colder.
+    - The user can set up a personalized sytem of times, temperatures and weather adjustments through the Intellivent app.
 
 ### Contextual
 - IntelliVentilator
+    - The IntelliVent will adjust it's speed to the weather conditions, sleep/wake schedule of the user and time of year.
 - WindowWise
+    - The WindowWise will adjust it's opening width to the weather conditions, sleep/wake schedule of the user and time of year.
 - SmartSnug 
+    - The SmartSnug will adjust it's temperature to the weather conditions, sleep/wake schedule of the user and time of year
 
 ## Interusability
 ![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/7a1dcc56-58cb-4217-a0e3-38076a038675)
