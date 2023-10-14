@@ -1,17 +1,19 @@
 # IntelliVent design document
 ## Introduction
-Intellivent is a smart home system catered to creating the perfect sleeping conditions in any given room. In this document I will explain how I got this idea, how this works, the design process and why this is useful. Happy reading :)
+Intellivent is a smart home system catered to creating the perfect sleeping conditions in any given room. In this document I will explain how I got this idea, the value of the products, how they works, and the design process. Happy reading :)
 
+## The problem
+Sleeping can be a big issue for me and for many others. In a world where everything is catered to the early risers, the very little sleep we nightowls can get is crucial to our daily functioning. Just a few hours more sleep can have massive effects on how well the upcoming days go. And sleep quality plays a big role in this as well. That's why the sleep environment is so important. Who hasn't layed awake because the room was too warm too fall asleep. Or woken up because they were freezing in the middle of the night? Either way, didnt this make the morning extra hard because you slept terribly? That's what I'm attempting to fix with the help of Intellivent, Sleep's New Best Friend!
 
-# The concept
-IntellVent is a line of products consisting of 3 parts that work individually and together. These 3 products are:
+## The concept
+IntelliVent is a line of products consisting of 3 parts that work individually and together to create the perfect sleeping environment for it's users. These 3 products are:
 
 - The IntelliVentilator (a ventilator, as the name might suggest)
 - The WindowWise (a mechanism that controls the opening and closing of windows)
 - The SmartSnug (an electric blanket)
 
 Each of them has their own important role in creating the best possible sleeping experience.
-I created this because I'm the type of person who is always warm. This is why I sleep the best in colder environments. But because I happen to have a room in the attic all the heat rises up to my bedroom. and during the summer my room heats up first as well. Creating a terribly warm environment for me. Which is impossible to sleep in (especially in summer. And combined with me also being a nightowl, the very little amount of sleep before I m forced to attend my early college classes are crucial to my daily performance. Hence why I sleep with ventilation on in my room. (Don't worry, we have solar panels and it's very energy efficient.)
+I created this because I'm the type of person who is always warm. This is why I sleep the best in colder environments. But because I happen to have a room in the attic all the heat rises up to my bedroom. and during the summer my room heats up first as well. Creating a terribly warm environment for me. Which is impossible to sleep in (especially in summer). And combined with me also being a nightowl, the very little amount of sleep before I m forced to attend my early college classes are crucial to my daily performance. Hence why I sleep with ventilation on in my room. (Don't worry, we have solar panels and it's very energy efficient.)
 
 But this got me thinking. How could I make this experience even better? What I'm currently doing does have a few drawbacks:
 
@@ -22,7 +24,7 @@ But this got me thinking. How could I make this experience even better? What I'm
 - Windy nights causing loudly closing doors and sometimes the window itself.
 - Rainy nights causing water to enter the room.
 
-
+## The products
 ### Intelliventilator
 ![interusability-quinesha](https://github.com/Quinesha/IoT/assets/113134070/0fde4154-f822-4359-8d13-6880ac941662)
 
