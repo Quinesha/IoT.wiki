@@ -1,4 +1,4 @@
-# Morning light for nigh towls 
+# Weather indicator light
 On this page I will explain how to create light that changes colour based on the weather using Arduino, an LED light strip and the "Buienradar" API.
 
 ## Introduction
