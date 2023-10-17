@@ -19,7 +19,7 @@ In this case we'll require
 - 1x usb c to micro usb b cable (or another cable that connects to both your computer and Arduino board that can transfer data)
 ![Afbeelding van WhatsApp op 2023-10-17 om 22 09 37_1cf98c34](https://github.com/Quinesha/IoT/assets/113134070/ca4909c9-9439-4f96-a496-d4d753464193)
 
-- Install the Arduino IDE
+- Install the Arduino IDE:
 (install for windows)
 https://docs.arduino.cc/software/ide-v1/tutorials/Windows
 
@@ -46,3 +46,6 @@ To connect your Arduino board to your laptop, pc, or whatever else you're using.
 I use a usb c to usb b micro as my cable.
 
 ![Afbeelding van WhatsApp op 2023-10-17 om 22 05 10_e04d0946](https://github.com/Quinesha/IoT/assets/113134070/dfd570c8-4493-4ece-82de-db8bb9e4cd18)
+
+## Step 4, start your Arduino sketch:
+
