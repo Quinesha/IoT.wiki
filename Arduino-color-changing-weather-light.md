@@ -1,8 +1,8 @@
 # Morning light for nigh towls 
-On this page I will explain how to create a natural waking light based the actual sunrise using Arduino and an LED light strip and the "Buienradar" API.
+On this page I will explain how to create light that changes colour based on the weather using Arduino, an LED light strip and the "Buienradar" API.
 
 ## Introduction
-Have you ever worked from home in winter and did it pain you to sit in a brightly lit room when you started your day? Well I have. That's why IntelliVent might be adding this light to their new product release. A light which helps the user get up gradually without disturbing their circadian rhythm too much.
+Ever laid in bed wondering what kind of weather you'll face when you open the curtains in the morning?? Well I have. That's why IntelliVent has added this light to the IntelliVentilator. This way the user can see what the weather is at a single glance.
 
 I'll be guiding you step by step through the process, Pictures, common mistakes and bad jokes included.😄 
 
@@ -48,4 +48,5 @@ I use a usb c to usb b micro as my cable.
 ![Afbeelding van WhatsApp op 2023-10-17 om 22 05 10_e04d0946](https://github.com/Quinesha/IoT/assets/113134070/dfd570c8-4493-4ece-82de-db8bb9e4cd18)
 
 ## Step 4, start your Arduino sketch:
+
 
