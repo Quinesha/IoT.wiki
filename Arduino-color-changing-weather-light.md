@@ -36,9 +36,9 @@ https://docs.arduino.cc/software/ide-v1/tutorials/macOS
 - connect the middle wire (Din) to D5
 - connect GND wire to GND
 
-![Afbeelding van WhatsApp op 2023-10-17 om 21 50 53_7273ad4d](https://github.com/Quinesha/IoT/assets/113134070/76b4a0ad-7c68-4b38-b403-3249b2f02a93)
+<img src="https://github.com/Quinesha/IoT/assets/113134070/76b4a0ad-7c68-4b38-b403-3249b2f02a93" width="50%">
 
-![Afbeelding van WhatsApp op 2023-10-17 om 22 09 37_52755a22](https://github.com/Quinesha/IoT/assets/113134070/2c526122-5ea6-4a96-99f4-a67af4e6e6fd)
+<img src="https://github.com/Quinesha/IoT/assets/113134070/2c526122-5ea6-4a96-99f4-a67af4e6e6fd" width="50%">
 
 Now you're all set :)
 
@@ -47,7 +47,7 @@ Now you're all set :)
 To connect your Arduino board to your laptop, pc, or whatever else you're using. You'll need a cable capable of transferring data.
 I use a usb c to usb b micro as my cable.
 
-![Afbeelding van WhatsApp op 2023-10-17 om 22 05 10_e04d0946](https://github.com/Quinesha/IoT/assets/113134070/dfd570c8-4493-4ece-82de-db8bb9e4cd18)
+<img src="https://github.com/Quinesha/IoT/assets/113134070/dfd570c8-4493-4ece-82de-db8bb9e4cd18" width="50%">
 
 Now make sure you've selected the right COM. You can check this in the settings of your device. On wondows it looks like this:
 settings > bluetooth and devices > devices:
