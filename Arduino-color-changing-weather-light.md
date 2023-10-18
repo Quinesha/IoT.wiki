@@ -14,10 +14,10 @@ In this case we'll require
 <img src="https://github.com/Quinesha/IoT/assets/113134070/8eb82d0d-8b46-4afb-8587-918a16e5f765" width="50%">
 
 - 1x LEDstrip
-![Afbeelding van WhatsApp op 2023-10-17 om 22 10 39_da61a1ef](https://github.com/Quinesha/IoT/assets/113134070/76e7f692-074a-4323-aa5b-273953023c33)
+<img src="https://github.com/Quinesha/IoT/assets/113134070/76e7f692-074a-4323-aa5b-273953023c33" width="50%">
 
 - 1x usb c to micro usb b cable (or another cable that connects to both your computer and Arduino board that can transfer data)
-![Afbeelding van WhatsApp op 2023-10-17 om 22 09 37_1cf98c34](https://github.com/Quinesha/IoT/assets/113134070/ca4909c9-9439-4f96-a496-d4d753464193)
+<img src="https://github.com/Quinesha/IoT/assets/113134070/ca4909c9-9439-4f96-a496-d4d753464193" width="50%">
 
 - Install the Arduino IDE:
 (install for windows)
