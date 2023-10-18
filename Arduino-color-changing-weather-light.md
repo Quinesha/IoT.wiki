@@ -262,6 +262,8 @@ WiFi.begin(ssid, password);
 ```
 after fiddling with the code a bit I reset back to what it originally was before troubleshooting and it connected to the wifi just fine.. not sure what changed but it'll take it.
 
+<img width="416" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/681d54ad-49d1-498b-8171-3126242be6da">
+
 butt now there's a new problem
 
 ## Mistake 3
@@ -269,6 +271,7 @@ after the wifi problem was fixed I got a new error in the serial monitor:
 <img width="403" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/bbbd0d31-5b56-49cd-8cbe-e50f2692fe37">
 
 I changed to location to Amsterdam and this seemed to have resolved the problem.
+<img width="416" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/b1276d24-9d27-4cf1-97de-cc25e92c3c7f">
 
 ## Mistake 4
 Now that everything was connected properly I still did not see the LED-strip light up. So I looked more into the API and it seemed the problem was with the weather conditions. The API categorizes these as follows:
@@ -277,4 +280,48 @@ Now that everything was connected properly I still did not see the LED-strip lig
     "text": "Clear",
     "icon": "//cdn.weatherapi.com/weather/64x64/night/113.png",
     "code": 1000
-},
+}
+```
+
+That's why I looked into all the possible conditions. Which include:
+- clear
+- overcast
+
+the rest I googled which are: 
+```
+```
+
+after this I changed the code to show what weather condition has been parsed so I know if the code works correctly. I changed the function adjustLEDs to this:
+
+```
+void adjustLEDs(String condition) {
+    uint32_t color;
+    condition.toLowerCase();  // Convert the condition to lowercase for consistent checking
+
+    // Debug output to see the parsed condition in the serial monitor
+    Serial.println("Parsed Weather Condition: " + condition);
+
+    if (condition.indexOf("rain") != -1) {
+        color = strip.Color(0, 0, 255);  // Blue for rainy weather
+    } else if (condition.indexOf("clear") != -1) {
+        color = strip.Color(255, 105, 180);  // Pink for clear weather
+    } else if (condition.indexOf("sunny") != -1) {
+        color = strip.Color(255, 255, 0);  // Yellow for sunny weather
+    } else if (condition.indexOf("cloud") != -1) {
+        color = strip.Color(255, 255, 255);  // White for cloudy weather
+    } else if (condition.indexOf("storm") != -1 || condition.indexOf("thunder") != -1) {
+        color = strip.Color(255, 0, 0);  // Red for storms
+    } else {
+        color = strip.Color(0, 255, 0);  // Green for other conditions
+    }
+
+    for (int i = 0; i < strip.numPixels(); i++) {
+        strip.setPixelColor(i, color);
+    }
+    strip.show();
+}
+```
+The serial monitor showed as follows:
+<img width="436" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/c6b13efc-636c-4004-8426-4e58aca77335">
+
+which means the weather condition isn't being parsed correctly.
