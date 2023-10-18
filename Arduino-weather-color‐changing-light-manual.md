@@ -1,4 +1,4 @@
-# Weather indicator light
+# Light indicator of the weather
 On this page I will explain how to create light that changes colour based on the weather using Arduino, an LED light strip and the WeatherAPI API.
 
 ## Introduction
