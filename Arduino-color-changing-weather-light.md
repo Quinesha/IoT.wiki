@@ -232,7 +232,7 @@ Upload your code by clicking on the right facing arrow.
 
 Wait until the code has uploaded anddd watch the magic happen!
 
-## Mistake 2
+### Mistake 2
 The code didn't work here, but I'm not sure why. let's troubleshoot.
 
 1. check what the serial monitor is saying by clicking on this icon:
@@ -266,14 +266,14 @@ after fiddling with the code a bit I reset back to what it originally was before
 
 butt now there's a new problem
 
-## Mistake 3
+### Mistake 3
 after the wifi problem was fixed I got a new error in the serial monitor:
 <img width="403" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/bbbd0d31-5b56-49cd-8cbe-e50f2692fe37">
 
 I changed to location to Amsterdam and this seemed to have resolved the problem.
 <img width="416" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/b1276d24-9d27-4cf1-97de-cc25e92c3c7f">
 
-## Mistake 4
+### Mistake 4
 Now that everything was connected properly I still did not see the LED-strip light up. So I looked more into the API and it seemed the problem was with the weather conditions. The API categorizes these as follows:
 ```
 "condition": {
@@ -325,3 +325,84 @@ The serial monitor showed as follows:
 <img width="436" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/c6b13efc-636c-4004-8426-4e58aca77335">
 
 which means the weather condition isn't being parsed correctly.
+
+let's check some things.
+
+Print the Entire API Response: Before attempting to parse the JSON, print out the entire response to see if the ESP8266 is correctly receiving the expected data.
+In the loop() function, after this line:
+```
+String line = client.readStringUntil('\r');
+```
+Add:
+```
+Serial.println(line);  // Print the first line which is typically the HTTP response header
+Serial.println(client.readStringUntil('\r'));  // Print the entire response t
+```
+the serial monitor displays:
+<img width="406" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/21c81a70-c6f0-4bef-ab47-f04318b28bce">
+
+This indicates that the ESP8266 is successfully connecting to the API server and receiving a valid response (HTTP/1.1 200 OK). However, the Parsed Weather Condition: null indicates that the parsing of the JSON data isn't functioning correctly.
+
+To correct this, change the loop function to this:
+```
+void loop() {
+    if (client.connect(serverName, 80)) {
+        Serial.println("Successfully connected to the API server!");
+
+        String url = "/v1/current.json?key=" + String(apiKey) + "&q=" + String(city);
+        client.print(String("GET ") + url + " HTTP/1.1\r\n" +
+                     "Host: " + serverName + "\r\n" + 
+                     "Connection: close\r\n\r\n");
+
+        // Wait for a response or timeout
+        unsigned long startTime = millis();
+        while (client.available() == 0) {
+            if (millis() - startTime > 5000) {
+                Serial.println("Client Timeout !");
+                client.stop();
+                return;
+            }
+        }
+
+        // Read and skip headers
+        while (client.available()) {
+            String line = client.readStringUntil('\n');
+            if (line.length() <= 2) break;  // Empty line, end of headers
+        }
+
+        // Now, read the body
+        String responseBody = client.readString();
+
+        DynamicJsonDocument doc(2048);
+        DeserializationError error = deserializeJson(doc, responseBody);
+
+        if (error) {
+            Serial.print("deserializeJson() failed: ");
+            Serial.println(error.c_str());
+            return;
+        }
+
+        String weatherCondition = doc["current"]["condition"]["text"].as<String>();
+        Serial.println("Parsed Weather Condition: " + weatherCondition);
+        
+        adjustLEDs(weatherCondition);
+
+        client.stop();
+    } else {
+        Serial.println("Failed to connect to API server");
+    }
+    delay(60000);
+}
+```
+<img width="383" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/4980b904-580a-425c-8d90-871d4ab21718">
+
+But somehow the lightstrip was not lighting up....
+
+### Final mistake... and it's a dumb one
+To fix the code all you have to do is change D6 to D5 on line 11 😢 
+
+## The end 
+
+It Finally works!
+<img width="441" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/35d5d119-aa72-4e27-a886-0fb504b44523">
+
