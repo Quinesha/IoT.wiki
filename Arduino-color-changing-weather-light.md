@@ -171,7 +171,7 @@ void adjustLEDs(String condition) {
 ### First mistake
 <img width="388" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/83f5fd2b-36a4-438c-aa8f-bee3c10873ba">
 
-in order to fix this error you'll need to define the timeout in this part of the code,
+In order to fix this error you'll need to define the timeout in this part of the code,
 starting on line 40:
 
 ```
@@ -235,12 +235,12 @@ Wait until the code has uploaded anddd watch the magic happen!
 ### Mistake 2
 The code didn't work here, but I'm not sure why. let's troubleshoot.
 
-1. check what the serial monitor is saying by clicking on this icon:
+1. Check what the serial monitor is saying by clicking on this icon:
 
 <img width="46" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/ae94413b-9d01-43cb-a4c3-63955d8f752d">
 
 (mine is completely empty)
-2. check if the board is connected to your hotspot. (it is)
+2. Check if the board is connected to your hotspot. (it is)
 3. After the request is sent, print the response to the Serial Monitor to ensure you're getting a valid response from WeatherAPI:
 ```
 String response = client.readStringUntil('\n');
@@ -263,11 +263,11 @@ Some users have found success by explicitly setting the Wi-Fi mode:
 WiFi.mode(WIFI_STA); // Set the ESP8266 to station mode
 WiFi.begin(ssid, password);
 ```
-after fiddling with the code a bit I reset back to what it originally was before troubleshooting and it connected to the wifi just fine.. not sure what changed but it'll take it.
+After fiddling with the code a bit I reset back to what it originally was before troubleshooting and it connected to the wifi just fine.. not sure what changed but it'll take it.
 
 <img width="416" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/681d54ad-49d1-498b-8171-3126242be6da">
 
-butt now there's a new problem
+ButtTT now there's a new problem....😭 
 
 ### Mistake 3
 after the wifi problem was fixed I got a new error in the serial monitor:
@@ -334,7 +334,7 @@ I couldnt; find the full list, but I found one for the Google weather API (becau
 </conditions>
 ```
 
-after this I changed the code to show what weather condition has been parsed so I know if the code works correctly. I changed the function adjustLEDs to this:
+After this I changed the code to show what weather condition has been parsed so I know if the code works correctly. I changed the function adjustLEDs to this:
 
 ```
 void adjustLEDs(String condition) {
@@ -368,9 +368,9 @@ The serial monitor showed as follows:
 
 <img width="436" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/c6b13efc-636c-4004-8426-4e58aca77335">
 
-which means the weather condition isn't being parsed correctly.
+Which means the weather condition isn't being parsed correctly.
 
-let's check some things.
+Let's check some things.
 
 Print the Entire API Response: Before attempting to parse the JSON, print out the entire response to see if the ESP8266 is correctly receiving the expected data.
 In the loop() function, after this line:
@@ -382,7 +382,7 @@ Add:
 Serial.println(line);  // Print the first line which is typically the HTTP response header
 Serial.println(client.readStringUntil('\r'));  // Print the entire response t
 ```
-the serial monitor displays:
+The serial monitor displays:
 
 <img width="406" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/21c81a70-c6f0-4bef-ab47-f04318b28bce">
 
@@ -578,8 +578,8 @@ void adjustLEDs(String condition) {
 ![Afbeelding van WhatsApp op 2023-10-18 om 04 37 00_892d86f3](https://github.com/Quinesha/IoT/assets/113134070/fb267fe8-6794-4084-a5db-54e550937662)
 
 ## Sources
-https://www.weatherapi.com/
-https://www.weatherapi.com/api-explorer.aspx#forecast
-https://chat.openai.com/
-https://stackoverflow.com/questions/1563884/list-of-all-possible-google-weather-api-conditions
+- https://www.weatherapi.com/
+- https://www.weatherapi.com/api-explorer.aspx#forecast
+- https://chat.openai.com/
+- https://stackoverflow.com/questions/1563884/list-of-all-possible-google-weather-api-conditions
 
