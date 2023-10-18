@@ -10,7 +10,7 @@ I'll be guiding you step by step through the process, Pictures, common mistakes 
 In this case we'll require
 
 - 1x Arduino Board with wifi functionality (I use the ESP8266)
-![Afbeelding van WhatsApp op 2023-10-17 om 22 10 39_b4ea1139](https://github.com/Quinesha/IoT/assets/113134070/8eb82d0d-8b46-4afb-8587-918a16e5f765) | width=100)
+![Afbeelding van WhatsApp op 2023-10-17 om 22 10 39_b4ea1139](https://github.com/Quinesha/IoT/assets/113134070/8eb82d0d-8b46-4afb-8587-918a16e5f765) | width=50)
 
 - 1x LEDstrip
 ![Afbeelding van WhatsApp op 2023-10-17 om 22 10 39_da61a1ef](https://github.com/Quinesha/IoT/assets/113134070/76e7f692-074a-4323-aa5b-273953023c33)
