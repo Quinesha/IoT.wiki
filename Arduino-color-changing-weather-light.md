@@ -48,6 +48,17 @@ I use a usb c to usb b micro as my cable.
 
 ![Afbeelding van WhatsApp op 2023-10-17 om 22 05 10_e04d0946](https://github.com/Quinesha/IoT/assets/113134070/dfd570c8-4493-4ece-82de-db8bb9e4cd18)
 
+Now make sure you've selected the right COM. You can check this in the settings of your device. On wondows it looks like this:
+settings > bluetooth and devices > devices:
+
+<img width="721" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/c7ed5de2-cd05-4514-965a-891ec9ce1ea0">
+
+Mine is at COM14, to select a COM click here in the Arduino IDE:
+Tools > Port > serial ports > COM14 
+
+<img width="467" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/e5ab5d3e-8b7f-4992-a958-9e202d417520">
+
+
 ## Step 4, create an WeatherAPI API account & API key
 Go to this site and sign up for WeatherAPI. you'll get a free trial for a little under 2 weeks.
 you'll find your API key here:
@@ -68,5 +79,202 @@ When you've succesfully found the right library, click on install -> install all
 Now wait until it's been installed.
 
 ## Step 6, start your Arduino sketch:
+I asked ChatGPT to help me write code. This is what it gave me:
 
+<b> make sure your wifi has a bandwitdth of 2,4 GHz, 5 GHz won't work. You can easily do this by connecting your phone to the wifi and creating your own hotspot. then connect you arduino board to your newly made hotspot. (the password might be easier that way too 😋)<b>
 
+```
+#include <ESP8266WiFi.h>
+#include <ArduinoJson.h>
+#include <Adafruit_NeoPixel.h>
+
+const char* ssid = "YOUR_SSID";
+const char* password = "YOUR_PASSWORD";
+const char* apiKey = "YOUR_WEATHERAPI_API_KEY";
+const char* city = "YOUR_CITY";
+const char* serverName = "api.weatherapi.com";
+
+#define LED_PIN      D6
+#define NUMPIXELS    30
+
+Adafruit_NeoPixel strip = Adafruit_NeoPixel(NUMPIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+WiFiClient client;
+
+void setup() {
+    Serial.begin(115200);
+
+    strip.begin(); // Initialize the LED strip
+    strip.show();  // Initialize all pixels to 'off'
+
+    // Connect to Wi-Fi
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(1000);
+        Serial.println("Connecting to WiFi...");
+    }
+    Serial.println("Connected to WiFi");
+}
+
+void loop() {
+    if (client.connect(serverName, 80)) {
+        String url = "/v1/current.json?key=" + String(apiKey) + "&q=" + String(city);
+        client.print(String("GET ") + url + " HTTP/1.1\r\n" +
+                     "Host: " + serverName + "\r\n" + 
+                     "Connection: close\r\n\r\n");
+
+        while (client.available() == 0) {
+            if (millis() - timeout > 5000) {
+                Serial.println("Client Timeout !");
+                client.stop();
+                return;
+            }
+        }
+
+        String line = client.readStringUntil('\r');
+        DynamicJsonDocument doc(2048);
+        deserializeJson(doc, client);
+        String weatherCondition = doc["current"]["condition"]["text"].as<String>();
+        
+        adjustLEDs(weatherCondition);
+
+        client.stop();
+    } else {
+        Serial.println("Failed to connect to API server");
+    }
+    delay(60000);
+}
+
+void adjustLEDs(String condition) {
+    uint32_t color;
+    condition.toLowerCase();
+
+    if (condition.indexOf("rain") != -1) {
+        color = strip.Color(0, 0, 255);  // Blue for rain
+    } else if (condition.indexOf("sunny") != -1 || condition.indexOf("clear") != -1) {
+        color = strip.Color(255, 255, 0);  // Yellow for sunny
+    } else if (condition.indexOf("cloudy") != -1) {
+        color = strip.Color(255, 255, 255);  // White for cloudy
+    } else if (condition.indexOf("storm") != -1 || condition.indexOf("thunderstorm") != -1) {
+        color = strip.Color(255, 0, 0);  // Red for storm
+    } else {
+        color = strip.Color(0, 0, 0);  // Off for other conditions
+    }
+
+    for (int i = 0; i < strip.numPixels(); i++) {
+        strip.setPixelColor(i, color);
+    }
+    strip.show();
+}
+```
+
+### First mistake
+<img width="388" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/83f5fd2b-36a4-438c-aa8f-bee3c10873ba">
+
+in order to fix this error you'll need to define the timeout in this part of the code,
+starting on line 40:
+
+```
+while (client.available() == 0) {
+    if (millis() - timeout > 5000) {
+        Serial.println("Client Timeout !");
+        client.stop();
+        return;
+    }
+}
+```
+You can do this by replacing the old void loop function with this new one:
+
+```
+void loop() {
+    if (client.connect(serverName, 80)) {
+        String url = "/v1/current.json?key=" + String(apiKey) + "&q=" + String(city);
+        client.print(String("GET ") + url + " HTTP/1.1\r\n" +
+                     "Host: " + serverName + "\r\n" + 
+                     "Connection: close\r\n\r\n");
+
+        unsigned long timeout = millis();
+        while (client.available() == 0) {
+            if (millis() - timeout > 5000) {
+                Serial.println("Client Timeout !");
+                client.stop();
+                return;
+            }
+        }
+
+        String line = client.readStringUntil('\r');
+        DynamicJsonDocument doc(2048);
+        deserializeJson(doc, client);
+        String weatherCondition = doc["current"]["condition"]["text"].as<String>();
+        
+        adjustLEDs(weatherCondition);
+
+        client.stop();
+    } else {
+        Serial.println("Failed to connect to API server");
+    }
+    delay(60000);
+}
+
+```
+Here's the step-by-step guide on how to integrate it:
+
+- In the Arduino code that you have, locate the loop() function. It will start with void loop() { and end with the closing brace }.
+- Remove the entire old loop() function, from void loop() { to its closing brace.
+- Copy the entire updated loop() function that I provided in the previous answer.
+- Paste the updated loop() function into the spot where the old loop() function was in your Arduino code.
+- Your code should now have the corrected loop() function in place of the old one.
+
+## Step 7, upload your code to your Arduino board
+Upload your code by clicking on the right facing arrow.
+
+<img width="30" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/4bb33fb2-552e-4fbd-a822-4400ce27919a">
+
+Wait until the code has uploaded anddd watch the magic happen!
+
+## Mistake 2
+The code didn't work here, but I'm not sure why. let's troubleshoot.
+
+1. check what the serial monitor is saying by clicking on this icon:
+<img width="46" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/ae94413b-9d01-43cb-a4c3-63955d8f752d">
+(mine is completely empty)
+2. check if the board is connected to your hotspot. (it is)
+3. After the request is sent, print the response to the Serial Monitor to ensure you're getting a valid response from WeatherAPI:
+```
+String response = client.readStringUntil('\n');
+Serial.println(response);
+```
+The serial monitor now displays the following:
+<img width="409" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/702c1820-2822-4de8-8460-f183e88d60e7">
+
+If the Serial Monitor keeps printing "Connecting to WiFi..." repeatedly, it typically means the ESP8266 is struggling to establish a connection with your Wi-Fi network. Here are some steps you can take to troubleshoot and potentially resolve this issue:
+
+- SSID & Password: Double-check the SSID and password in your code to make sure they match exactly with your Wi-Fi network's SSID and password. Remember, they are case-sensitive. (it's all correct in my case)
+
+-Wi-Fi Signal Strength:
+Make sure the ESP8266 is within the range of your Wi-Fi router or access point. Try moving the ESP8266 closer to the router and see if that makes a difference. (it's literally right next to is so it should be fine)
+
+- Wi-Fi Mode:
+Some users have found success by explicitly setting the Wi-Fi mode:
+```
+WiFi.mode(WIFI_STA); // Set the ESP8266 to station mode
+WiFi.begin(ssid, password);
+```
+after fiddling with the code a bit I reset back to what it originally was before troubleshooting and it connected to the wifi just fine.. not sure what changed but it'll take it.
+
+butt now there's a new problem
+
+## Mistake 3
+after the wifi problem was fixed I got a new error in the serial monitor:
+<img width="403" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/bbbd0d31-5b56-49cd-8cbe-e50f2692fe37">
+
+I changed to location to Amsterdam and this seemed to have resolved the problem.
+
+## Mistake 4
+Now that everything was connected properly I still did not see the LED-strip light up. So I looked more into the API and it seemed the problem was with the weather conditions. The API categorizes these as follows:
+```
+"condition": {
+    "text": "Clear",
+    "icon": "//cdn.weatherapi.com/weather/64x64/night/113.png",
+    "code": 1000
+},
