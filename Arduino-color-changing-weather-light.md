@@ -286,9 +286,49 @@ Now that everything was connected properly I still did not see the LED-strip lig
 That's why I looked into all the possible conditions. Which include:
 - clear
 - overcast
+- sunny
+- fog
+- rai
 
-the rest I googled which are: 
+I couldnt; find the full list, but I found one for the Google weather API (because there are bound to be similarities, so feel free to experiment) which are: 
 ```
+<conditions>
+ <type>PARTLY SUNNY</type>
+ <type>SCATTERED THUNDERSTORMS</type>
+ <type>SHOWERS</type>
+ <type>SCATTERED SHOWERS</type>
+ <type>RAIN AND SNOW</type>
+ <type>OVERCAST</type>
+ <type>LIGHT SNOW</type>
+ <type>FREEZING DRIZZLE</type>
+ <type>CHANCE OF RAIN</type>
+ <type>SUNNY</type>
+ <type>CLEAR</type>
+ <type>MOSTLY SUNNY</type>
+ <type>PARTLY CLOUDY</type>
+ <type>MOSTLY CLOUDY</type>
+ <type>CHANCE OF STORM</type>
+ <type>RAIN</type>
+ <type>CHANCE OF SNOW</type>
+ <type>CLOUDY</type>
+ <type>MIST</type>
+ <type>STORM</type>
+ <type>THUNDERSTORM</type>
+ <type>CHANCE OF TSTORM</type>
+ <type>SLEET</type>
+ <type>SNOW</type>
+ <type>ICY</type>
+ <type>DUST</type>
+ <type>FOG</type>
+ <type>SMOKE</type>
+ <type>HAZE</type>
+ <type>FLURRIES</type>
+ <type>LIGHT RAIN</type>
+ <type>SNOW SHOWERS</type>
+ <type>ICE/SNOW</type>
+ <type>WINDY</type>
+ <type>SCATTERED SNOW SHOWERS</type>
+</conditions>
 ```
 
 after this I changed the code to show what weather condition has been parsed so I know if the code works correctly. I changed the function adjustLEDs to this:
@@ -405,4 +445,135 @@ To fix the code all you have to do is change D6 to D5 on line 11 😢
 
 It Finally works!
 <img width="441" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/35d5d119-aa72-4e27-a886-0fb504b44523">
+
+# The results
+```
+#include <ESP8266WiFi.h>
+#include <ArduinoJson.h>
+#include <Adafruit_NeoPixel.h>
+
+const char* ssid = "Quinesha's phone";
+const char* password = "phone123";
+const char* apiKey = "63968cfc80b34c599ee225943231710";
+const char* city = "Istanbul";
+const char* serverName = "api.weatherapi.com";
+
+#define LED_PIN      D5
+#define NUMPIXELS    15
+
+Adafruit_NeoPixel strip = Adafruit_NeoPixel(NUMPIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+WiFiClient client;
+
+void setup() {
+    Serial.begin(115200);
+
+    strip.begin(); // Initialize the LED strip
+    strip.show();  // Initialize all pixels to 'off'
+
+    // Connect to Wi-Fi
+    WiFi.begin(ssid, password);
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(1000);
+        Serial.println("Connecting to WiFi...");
+    }
+    Serial.println("Connected to WiFi");
+}
+
+void loop() {
+    if (client.connect(serverName, 80)) {
+        Serial.println("Successfully connected to the API server!");
+
+        String url = "/v1/current.json?key=" + String(apiKey) + "&q=" + String(city);
+        client.print(String("GET ") + url + " HTTP/1.1\r\n" +
+                     "Host: " + serverName + "\r\n" + 
+                     "Connection: close\r\n\r\n");
+
+        // Wait for a response or timeout
+        unsigned long startTime = millis();
+        while (client.available() == 0) {
+            if (millis() - startTime > 5000) {
+                Serial.println("Client Timeout !");
+                client.stop();
+                return;
+            }
+        }
+
+        // Read and skip headers
+        while (client.available()) {
+            String line = client.readStringUntil('\n');
+            if (line.length() <= 2) break;  // Empty line, end of headers
+        }
+
+        // Now, read the body
+        String responseBody = client.readString();
+
+        DynamicJsonDocument doc(2048);
+        DeserializationError error = deserializeJson(doc, responseBody);
+
+        if (error) {
+            Serial.print("deserializeJson() failed: ");
+            Serial.println(error.c_str());
+            return;
+        }
+
+        String weatherCondition = doc["current"]["condition"]["text"].as<String>();
+        Serial.println("Parsed Weather Condition: " + weatherCondition);
+        
+        adjustLEDs(weatherCondition);
+
+        client.stop();
+    } else {
+        Serial.println("Failed to connect to API server");
+    }
+    delay(60000);
+}
+
+void adjustLEDs(String condition) {
+    uint32_t color;
+    condition.toLowerCase();  // Convert the condition to lowercase for consistent checking
+
+    // Debug output to see the parsed condition in the serial monitor
+    Serial.println("Parsed Weather Condition: " + condition);
+
+    if (condition.indexOf("rain") != -1) {
+        Serial.println("Setting LEDs to blue for rainy weather");
+        color = strip.Color(0, 0, 255);  // Blue for rainy weather
+    } else if (condition.indexOf("clear") != -1) {
+      Serial.println("Setting LEDs to pink for Clear weather");
+        color = strip.Color(220, 80, 160);  // Pink for clear weather
+    } else if (condition.indexOf("sunny") != -1) {
+      Serial.println("Setting LEDs to yellow for sunny weather");
+        color = strip.Color(255, 255, 0);  // Yellow for sunny weather
+    } else if (condition.indexOf("cloudy") != -1) {
+      Serial.println("Setting LEDs to white for cloudy weather");
+        color = strip.Color(255, 255, 255);  // White for cloudy weather
+    } else if (condition.indexOf("fog") != -1) {
+      Serial.println("Setting LEDs to red for foggy weather");
+        color = strip.Color(255, 0, 0);  // Red for fog
+    } else if (condition.indexOf("storm") != -1) {
+      Serial.println("Setting LEDs to red for stormy weather");
+        color = strip.Color(128, 0, 128);  // purple for storm
+    } else {
+      Serial.println("Setting LEDs to green for unknown");
+        color = strip.Color(0, 255, 0);  // Green for other conditions
+    }
+
+    for (int i = 0; i < strip.numPixels(); i++) {
+        strip.setPixelColor(i, color);
+    }
+    strip.show();
+}
+```
+#### Light rain in Istanbul 18-10-2023, 04:30
+![Afbeelding van WhatsApp op 2023-10-18 om 04 37 16_5ad4297e](https://github.com/Quinesha/IoT/assets/113134070/be6c6ecb-0c42-46d5-90a4-75ac018e8cbb)
+
+#### Clear skies in Amsterdam 18-10-2023, 04:32
+![Afbeelding van WhatsApp op 2023-10-18 om 04 37 00_892d86f3](https://github.com/Quinesha/IoT/assets/113134070/fb267fe8-6794-4084-a5db-54e550937662)
+
+## Sources
+https://www.weatherapi.com/
+https://www.weatherapi.com/api-explorer.aspx#forecast
+https://chat.openai.com/
+https://stackoverflow.com/questions/1563884/list-of-all-possible-google-weather-api-conditions
 
