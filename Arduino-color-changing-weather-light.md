@@ -236,7 +236,9 @@ Wait until the code has uploaded anddd watch the magic happen!
 The code didn't work here, but I'm not sure why. let's troubleshoot.
 
 1. check what the serial monitor is saying by clicking on this icon:
+
 <img width="46" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/ae94413b-9d01-43cb-a4c3-63955d8f752d">
+
 (mine is completely empty)
 2. check if the board is connected to your hotspot. (it is)
 3. After the request is sent, print the response to the Serial Monitor to ensure you're getting a valid response from WeatherAPI:
@@ -245,6 +247,7 @@ String response = client.readStringUntil('\n');
 Serial.println(response);
 ```
 The serial monitor now displays the following:
+
 <img width="409" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/702c1820-2822-4de8-8460-f183e88d60e7">
 
 If the Serial Monitor keeps printing "Connecting to WiFi..." repeatedly, it typically means the ESP8266 is struggling to establish a connection with your Wi-Fi network. Here are some steps you can take to troubleshoot and potentially resolve this issue:
@@ -362,6 +365,7 @@ void adjustLEDs(String condition) {
 }
 ```
 The serial monitor showed as follows:
+
 <img width="436" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/c6b13efc-636c-4004-8426-4e58aca77335">
 
 which means the weather condition isn't being parsed correctly.
@@ -379,6 +383,7 @@ Serial.println(line);  // Print the first line which is typically the HTTP respo
 Serial.println(client.readStringUntil('\r'));  // Print the entire response t
 ```
 the serial monitor displays:
+
 <img width="406" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/21c81a70-c6f0-4bef-ab47-f04318b28bce">
 
 This indicates that the ESP8266 is successfully connecting to the API server and receiving a valid response (HTTP/1.1 200 OK). However, the Parsed Weather Condition: null indicates that the parsing of the JSON data isn't functioning correctly.
@@ -444,6 +449,7 @@ To fix the code all you have to do is change D6 to D5 on line 11 😢
 ## The end 
 
 It Finally works!
+
 <img width="441" alt="image" src="https://github.com/Quinesha/IoT/assets/113134070/35d5d119-aa72-4e27-a886-0fb504b44523">
 
 # The results
